@@ -51,10 +51,10 @@ dependencies {
     implementation "net.neoforged:neoforge:${neo_version}"
 
     // Curios API (Baubles replacement)
-    implementation "top.theillusivec4.curios:curios-neoforge:9.1.0+1.21.1"
+    implementation "top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1"
 
     // GeckoLib 4 for 1.21.1
-    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.7"
+    implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.8.4"
 }
 
 tasks.withType(ProcessResources).configureEach {
