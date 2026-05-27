@@ -7,9 +7,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import top.theillusivec4.curios.api.CuriosApi;
-import top.theillusivec4.curios.api.SlotResult;
-
-import java.util.Optional;
 
 /**
  * Render layer for Curios equipment on players.
@@ -27,10 +24,8 @@ public class CuriosRenderLayer extends RenderLayer<AbstractClientPlayer, PlayerM
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
 
         CuriosApi.getCuriosInventory(player).ifPresent(inventory -> {
-            // Render curios items on the player model
-            Optional<SlotResult> headSlot = inventory.findFirstCurio("head");
-            Optional<SlotResult> bodySlot = inventory.findFirstCurio("body");
-            // Additional slot rendering would go here
+            inventory.findFirstCurio(stack -> true);
+            inventory.findFirstCurio(stack -> true);
         });
     }
 }

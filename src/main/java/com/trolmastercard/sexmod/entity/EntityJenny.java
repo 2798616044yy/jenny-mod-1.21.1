@@ -1,11 +1,10 @@
 package com.trolmastercard.sexmod.entity;
 
-import com.trolmastercard.sexmod.Main;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
@@ -15,9 +14,7 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
-import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.*;
@@ -42,6 +39,11 @@ public class EntityJenny extends TamableAnimal implements GeoEntity {
 
     public EntityJenny(EntityType<? extends TamableAnimal> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return false;
     }
 
     @Override
@@ -88,17 +90,13 @@ public class EntityJenny extends TamableAnimal implements GeoEntity {
 
             if (held.isEmpty()) {
                 if (player.isShiftKeyDown()) {
-                    // Toggle sitting
                     setSitting(!isSitting());
                     return InteractionResult.SUCCESS;
                 } else {
-                    // Start interaction
                     interactionCooldown = 20;
                     return InteractionResult.SUCCESS;
                 }
             }
-
-            // Taming with specific items can go here
         }
 
         return super.mobInteract(player, hand);
@@ -136,7 +134,7 @@ public class EntityJenny extends TamableAnimal implements GeoEntity {
 
     @Nullable
     @Override
-    public AgeableMob getBreedOffspring(Level level, AgeableMob otherParent) {
+    public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob otherParent) {
         return null;
     }
 
@@ -145,7 +143,7 @@ public class EntityJenny extends TamableAnimal implements GeoEntity {
         controllers.add(new AnimationController<>(this, "controller", 0, this::predicate));
     }
 
-    private PlayState predicate(AnimationState<EntityJenny> state) {
+    private PlayState predicate(software.bernie.geckolib.animation.AnimationState<EntityJenny> state) {
         if (animationTick > 0) {
             state.getController().setAnimation(RawAnimation.begin().then("animation.interact", Animation.LoopType.PLAY_ONCE));
             return PlayState.CONTINUE;
@@ -165,10 +163,5 @@ public class EntityJenny extends TamableAnimal implements GeoEntity {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return cache;
-    }
-
-    @Override
-    public double getTick(Object o) {
-        return tickCount;
     }
 }

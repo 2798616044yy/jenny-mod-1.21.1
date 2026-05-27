@@ -1,5 +1,8 @@
 package com.trolmastercard.sexmod.item;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -8,13 +11,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 
 public class ItemWinchester extends Item {
 
     private static final int MAX_AMMO = 6;
-    private static final float DAMAGE = 15.0f;
 
     public ItemWinchester(Properties props) {
         super(props);
@@ -36,24 +38,19 @@ public class ItemWinchester extends Item {
         int ammo = getAmmo(stack);
 
         if (ammo > 0) {
-            // Shoot
-            Vec3 look = player.getLookAngle();
-            // Create bullet entity or raycast
             if (!level.isClientSide) {
-                // Server-side shooting logic
                 setAmmo(stack, ammo - 1);
                 level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                        net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE,
+                        SoundEvents.GENERIC_EXPLODE,
                         SoundSource.PLAYERS, 0.5f, 1.0f);
             }
             player.getCooldowns().addCooldown(this, 20);
             return InteractionResultHolder.success(stack);
         } else {
-            // Reload
             if (!level.isClientSide) {
                 setAmmo(stack, MAX_AMMO);
                 level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                        net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE,
+                        SoundEvents.IRON_TRAPDOOR_CLOSE,
                         SoundSource.PLAYERS, 0.5f, 2.0f);
             }
             player.getCooldowns().addCooldown(this, 30);
@@ -62,13 +59,13 @@ public class ItemWinchester extends Item {
     }
 
     public static int getAmmo(ItemStack stack) {
-        if (stack.hasTag() && stack.getTag() != null) {
-            return stack.getTag().getInt("Ammo");
-        }
-        return MAX_AMMO;
+        CustomData data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
+        return data.copyTag().getInt("Ammo");
     }
 
     public static void setAmmo(ItemStack stack, int ammo) {
-        stack.getOrCreateTag().putInt("Ammo", Math.max(0, Math.min(MAX_AMMO, ammo)));
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        tag.putInt("Ammo", Math.max(0, Math.min(MAX_AMMO, ammo)));
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
 }

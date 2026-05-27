@@ -1,5 +1,6 @@
 package com.trolmastercard.sexmod.entity;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -7,6 +8,7 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -19,6 +21,11 @@ public class EntityBee extends TamableAnimal implements GeoEntity {
 
     public EntityBee(EntityType<? extends TamableAnimal> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return false;
     }
 
     @Override
@@ -41,7 +48,7 @@ public class EntityBee extends TamableAnimal implements GeoEntity {
         controllers.add(new AnimationController<>(this, "controller", 0, this::predicate));
     }
 
-    private PlayState predicate(AnimationState<EntityBee> state) {
+    private PlayState predicate(software.bernie.geckolib.animation.AnimationState<EntityBee> state) {
         if (state.isMoving()) {
             state.getController().setAnimation(RawAnimation.begin().then("animation.fly", Animation.LoopType.LOOP));
             return PlayState.CONTINUE;
@@ -54,8 +61,5 @@ public class EntityBee extends TamableAnimal implements GeoEntity {
     public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
 
     @Override
-    public double getTick(Object o) { return tickCount; }
-
-    @Override
-    public AgeableMob getBreedOffspring(Level level, AgeableMob other) { return null; }
+    public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob other) { return null; }
 }

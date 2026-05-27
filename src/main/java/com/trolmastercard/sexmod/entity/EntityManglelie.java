@@ -4,6 +4,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -45,7 +46,7 @@ public class EntityManglelie extends Monster implements GeoEntity {
         controllers.add(new AnimationController<>(this, "controller", 0, this::predicate));
     }
 
-    private PlayState predicate(AnimationState<EntityManglelie> state) {
+    private PlayState predicate(software.bernie.geckolib.animation.AnimationState<EntityManglelie> state) {
         if (state.isMoving()) {
             state.getController().setAnimation(RawAnimation.begin().then("animation.walk", Animation.LoopType.LOOP));
             return PlayState.CONTINUE;
@@ -56,7 +57,4 @@ public class EntityManglelie extends Monster implements GeoEntity {
 
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() { return cache; }
-
-    @Override
-    public double getTick(Object o) { return tickCount; }
 }
