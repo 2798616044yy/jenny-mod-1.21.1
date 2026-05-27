@@ -1,7 +1,8 @@
 pluginManagement {
     repositories {
+        maven { url = 'https://maven.aliyun.com/repository/gradle-plugin' }
         gradlePluginPortal()
-        mavenCentral()
+        mavenCentral { url = 'https://maven.aliyun.com/repository/central' }
         maven { url = 'https://maven.neoforged.net/releases' }
     }
 }
